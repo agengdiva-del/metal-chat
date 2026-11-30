@@ -32,7 +32,7 @@ jobs:
 
       - name: Install dependencies & build web
         run: |
-          npm install
+          npm install --legacy-peer-deps
           npm run build
 
       - name: Setup Capacitor & Android platform
@@ -41,7 +41,7 @@ jobs:
           if [ ! -f capacitor.config.json ]; then
             printf '{\n  "appId": "com.example.metalchat",\n  "appName": "Metal Chat",\n  "webDir": "dist"\n}\n' > capacitor.config.json
           fi
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
           if [ ! -d android ]; then
             npx cap add android
           fi
