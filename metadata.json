@@ -1,0 +1,6 @@
+{
+  "name": "MetalChat",
+  "description": "Aplikasi pesan instan, panggilan suara HD, dan enkripsi ujung-ke-ujung untuk Android, iOS, dan Desktop.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

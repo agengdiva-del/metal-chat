@@ -1,0 +1,209 @@
+{
+  "entities": {
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user account record containing PII and E2EE key metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "handle": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[a-z0-9_]+$" },
+        "email": { "type": "string", "maxLength": 254 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "bio": { "type": "string", "maxLength": 160 },
+        "publicKeyX": { "type": "string", "minLength": 20, "maxLength": 128 },
+        "publicKeyY": { "type": "string", "minLength": 20, "maxLength": 128 },
+        "keyFingerprint": { "type": "string", "minLength": 12, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "handle", "email", "photoURL", "bio", "publicKeyX", "publicKeyY", "keyFingerprint", "createdAt", "updatedAt"]
+    },
+    "UserProfilePublic": {
+      "title": "UserProfilePublic",
+      "description": "Non-PII public profile and ECDH P-256 public key for E2EE session establishment.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "handle": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[a-z0-9_]+$" },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "bio": { "type": "string", "maxLength": 160 },
+        "publicKeyX": { "type": "string", "minLength": 20, "maxLength": 128 },
+        "publicKeyY": { "type": "string", "minLength": 20, "maxLength": 128 },
+        "keyFingerprint": { "type": "string", "minLength": 12, "maxLength": 64 },
+        "isOnline": { "type": "boolean" },
+        "lastSeen": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "handle", "photoURL", "bio", "publicKeyX", "publicKeyY", "keyFingerprint", "isOnline", "lastSeen", "createdAt", "updatedAt"]
+    },
+    "HandleLookup": {
+      "title": "HandleLookup",
+      "description": "Direct handle-to-UID directory mapping without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "handle": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[a-z0-9_]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "publicKeyX": { "type": "string", "minLength": 20, "maxLength": 128 },
+        "publicKeyY": { "type": "string", "minLength": 20, "maxLength": 128 },
+        "keyFingerprint": { "type": "string", "minLength": 12, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "handle", "displayName", "photoURL", "publicKeyX", "publicKeyY", "keyFingerprint", "createdAt", "updatedAt"]
+    },
+    "EmailHashLookup": {
+      "title": "EmailHashLookup",
+      "description": "SHA-256 email hash lookup pointer without storing raw email PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "handle": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[a-z0-9_]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "handle", "displayName", "createdAt", "updatedAt"]
+    },
+    "Contact": {
+      "title": "Contact",
+      "description": "Saved contact entry owned by a user with E2EE verification state.",
+      "type": "object",
+      "properties": {
+        "contactUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "handle": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[a-z0-9_]+$" },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "publicKeyX": { "type": "string", "minLength": 20, "maxLength": 128 },
+        "publicKeyY": { "type": "string", "minLength": 20, "maxLength": 128 },
+        "keyFingerprint": { "type": "string", "minLength": 12, "maxLength": 64 },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contactUid", "displayName", "handle", "photoURL", "publicKeyX", "publicKeyY", "keyFingerprint", "verified", "createdAt", "updatedAt"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "1-on-1 encrypted chat channel storing only encrypted preview metadata.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string", "maxLength": 260, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantA": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantB": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantAName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "participantBName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "participantAPhoto": { "type": "string", "maxLength": 500 },
+        "participantBPhoto": { "type": "string", "maxLength": 500 },
+        "lastCiphertext": { "type": "string", "maxLength": 4096 },
+        "lastIv": { "type": "string", "maxLength": 64 },
+        "lastSenderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lastMessageType": { "type": "string", "enum": ["text", "voice", "call", "system"] },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "participantA", "participantB", "participantAName", "participantBName", "participantAPhoto", "participantBPhoto", "lastCiphertext", "lastIv", "lastSenderId", "lastMessageType", "lastMessageAt", "createdAt", "updatedAt"]
+    },
+    "EncryptedMessage": {
+      "title": "EncryptedMessage",
+      "description": "AES-256-GCM end-to-end encrypted message payload.",
+      "type": "object",
+      "properties": {
+        "messageId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chatId": { "type": "string", "maxLength": 260, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantA": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantB": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ciphertext": { "type": "string", "minLength": 1, "maxLength": 16384 },
+        "iv": { "type": "string", "minLength": 12, "maxLength": 64 },
+        "messageType": { "type": "string", "enum": ["text", "voice", "call"] },
+        "durationSec": { "type": "number" },
+        "senderKeyFingerprint": { "type": "string", "minLength": 8, "maxLength": 64 },
+        "status": { "type": "string", "enum": ["sent", "delivered", "read"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["messageId", "chatId", "senderId", "participantA", "participantB", "ciphertext", "iv", "messageType", "durationSec", "senderKeyFingerprint", "status", "createdAt", "updatedAt"]
+    },
+    "VoiceCall": {
+      "title": "VoiceCall",
+      "description": "WebRTC voice call signaling and call history document.",
+      "type": "object",
+      "properties": {
+        "callId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chatId": { "type": "string", "maxLength": 260, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "callerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "calleeId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "callerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "calleeName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "callerPhoto": { "type": "string", "maxLength": 500 },
+        "calleePhoto": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["ringing", "connected", "ended", "declined", "missed"] },
+        "offerSdp": { "type": "string", "maxLength": 16384 },
+        "answerSdp": { "type": "string", "maxLength": 16384 },
+        "durationSec": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callId", "chatId", "callerId", "calleeId", "callerName", "calleeName", "callerPhoto", "calleePhoto", "status", "offerSdp", "answerSdp", "durationSec", "createdAt", "updatedAt"]
+    },
+    "IceCandidate": {
+      "title": "IceCandidate",
+      "description": "WebRTC ICE candidate for voice call negotiation.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "callerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "calleeId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "candidate": { "type": "string", "minLength": 1, "maxLength": 2048 },
+        "sdpMid": { "type": "string", "maxLength": 64 },
+        "sdpMLineIndex": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "callerId", "calleeId", "candidate", "sdpMid", "sdpMLineIndex", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private user account documents containing email PII, accessible only by owner."
+    },
+    "/users/{userId}/contacts/{contactId}": {
+      "schema": { "$ref": "#/entities/Contact" },
+      "description": "User-owned contact book and E2EE safety-number verification status."
+    },
+    "/profiles/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfilePublic" },
+      "description": "Non-PII public profile and ECDH public key accessible by direct get only."
+    },
+    "/handles/{handle}": {
+      "schema": { "$ref": "#/entities/HandleLookup" },
+      "description": "Direct handle-to-UID lookup table accessible by exact get only."
+    },
+    "/emailIndex/{emailHash}": {
+      "schema": { "$ref": "#/entities/EmailHashLookup" },
+      "description": "SHA-256 email hash pointer for contact discovery without exposing raw email."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/Chat" },
+      "description": "1-on-1 encrypted chat channels."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/EncryptedMessage" },
+      "description": "End-to-end encrypted messages belonging to a chat."
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/VoiceCall" },
+      "description": "WebRTC voice call signaling and history records."
+    },
+    "/calls/{callId}/candidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/IceCandidate" },
+      "description": "ICE candidate signaling records for an active WebRTC voice call."
+    }
+  }
+}
