@@ -2,7 +2,8 @@ name: Build Android APK
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
@@ -17,24 +18,47 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
 
-      - name: Setup Java JDK 21
+      - name: Setup Java JDK
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '21'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
 
       - name: Install dependencies & build web
         run: |
-          npm install --legacy-peer-deps
+          npm install
           npm run build
 
       - name: Setup Capacitor & Android platform
         run: |
-          npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
-          npx cap init "MetalChat" "com.metalchat.app" --web-dir=dist
-          npx cap add android
-          npx cap sync
+          # Hapus capacitor.config.ts jika ada dan pakai capacitor.config.json agar tidak gagal parsing TypeScript
+          if [ -f capacitor.config.ts ]; then
+            rm -f capacitor.config.ts
+          fi
+
+          if [ ! -f capacitor.config.json ]; then
+            cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.example.metalchat",
+            "appName": "Metal Chat",
+            "webDir": "dist"
+          }
+          EOF
+          fi
+
+          # Pastikan paket Capacitor terpasang
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+
+          # Tambahkan platform Android jika belum ada, lalu sync
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+          npx cap sync android
 
       - name: Build Debug APK
         run: |
@@ -45,5 +69,5 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MetalChat-Debug-APK
+          name: metal-chat-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
